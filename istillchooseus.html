@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Us 🤍</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    background: rgba(255,255,255,0.9);
+    padding: 26px;
+    border-radius: 22px;
+    max-width: 360px;
+    text-align: center;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+}
+
+p {
+    color: #7a0033;
+    font-size: 1.1em;
+    line-height: 1.5;
+}
+
+button {
+    margin: 12px 8px;
+    padding: 12px 26px;
+    border-radius: 30px;
+    border: none;
+    font-size: 1em;
+    cursor: pointer;
+}
+
+.yes {
+    background: #ff4d94;
+    color: white;
+}
+
+.no {
+    background: #e0e0e0;
+}
+
+/* Hearts */
+.heart {
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ff4d94;
+    transform: rotate(-45deg);
+    animation: floatUp 2s ease-out forwards;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 8px;
+    text-align: center;
+}
+
+.heart::before,
+.heart::after {
+    content: "";
+    position: absolute;
+    width: 22px;
+    height: 22px;
+    background: #ff4d94;
+    border-radius: 50%;
+    z-index: -1;
+}
+
+.heart::before { top: -11px; left: 0; }
+.heart::after { top: 0; left: 11px; }
+
+@keyframes floatUp {
+    from { opacity: 1; transform: translateY(0) rotate(-45deg); }
+    to { opacity: 0; transform: translateY(-180px) rotate(-45deg); }
+}
+
+/* Pull-down message */
+.pullMessage {
+    position: fixed;
+    top: 20px;
+    width: 100%;
+    text-align: center;
+    font-size: 1.2em;
+    color: #7a0033;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+</style>
+</head>
+
+<body>
+
+<div class="pullMessage" id="pullMsg">
+    I love you <b>Ma Nzimande</b> 🥺🤍
+</div>
+
+<div class="container" id="content">
+
+<!-- PART 1 -->
+<p>
+Love isn’t really tested when everything feels easy.  
+It’s tested when distance exists,  
+when emotions are heavy,  
+and when choosing each other requires effort.  
+<br><br>
+So here’s the honest question:  
+when love feels difficult,  
+do you walk away…  
+or do you stay and choose the same person again?
+</p>
+
+<button class="yes" onclick="continueStory()">Continue</button>
+
+</div>
+
+<script>
+/* Hearts everywhere */
+document.addEventListener("click", function(e) {
+    for (let i = 0; i < 8; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = (Math.random() * window.innerWidth) + "px";
+        heart.style.top = (Math.random() * window.innerHeight) + "px";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2000);
+    }
+
+    // Corner hearts with text
+    const corners = [
+        {x: 20, y: 20},
+        {x: window.innerWidth - 40, y: 20},
+        {x: 20, y: window.innerHeight - 40},
+        {x: window.innerWidth - 40, y: window.innerHeight - 40}
+    ];
+
+    corners.forEach(c => {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = c.x + "px";
+        heart.style.top = c.y + "px";
+        heart.innerHTML = "My<br>Habibi";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 2200);
+    });
+});
+
+/* PART 2 */
+function continueStory() {
+    document.getElementById("content").innerHTML = `
+        <p>
+            This isn’t about perfection or promises.  
+            It’s about intention.  
+            <br><br>
+            Are you willing to continue choosing patience,  
+            communication, and love —  
+            even when it asks more from us?
+        </p>
+        <button class="yes" onclick="answerYes()">Yes</button>
+        <button class="no" onclick="answerNo()">No</button>
+    `;
+}
+
+/* YES */
+function answerYes() {
+    document.getElementById("content").innerHTML = `
+        <p>
+            Then this is our truth.  
+            <br><br>
+            We don’t leave when things get hard.  
+            We talk, we listen, we grow.  
+            We choose understanding over pride  
+            and love over fear.  
+            <br><br>
+            We are not breaking up.  
+            We are choosing each other —  
+            fully and intentionally.  
+            <br><br>
+            <i>Pull the screen down 🤍</i>
+        </p>
+    `;
+}
+
+/* NO (still us) */
+function answerNo() {
+    document.getElementById("content").innerHTML = `
+        <p>
+            Even if uncertainty exists,  
+            even if distance separates us,  
+            and timing feels unfair…  
+            <br><br>
+            love doesn’t disappear because of space.  
+            It survives through choice and effort.  
+            <br><br>
+            No matter how far apart we are,  
+            we still choose us.  
+            <br><br>
+            <i>Pull the screen down 🤍</i>
+        </p>
+    `;
+}
+
+/* Pull-down detection */
+let startY = 0;
+document.addEventListener("touchstart", e => {
+    startY = e.touches[0].clientY;
+});
+
+document.addEventListener("touchmove", e => {
+    let currentY = e.touches[0].clientY;
+    if (currentY - startY > 120) {
+        document.getElementById("pullMsg").style.opacity = 1;
+    }
+});
+</script>
+
+</body>
+</html>
